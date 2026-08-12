@@ -35,8 +35,8 @@ class VariantScraper:
 
     def scrape_price_and_stock(self, sb):
         try:
-            sb.cdp.wait_for_element_visible("div[class='IZPeQz B67UQ0']", timeout=10)
-            price_text = sb.cdp.get_text("div[class='IZPeQz B67UQ0']")
+            sb.cdp.wait_for_element_visible("div[class='pyzxvq pw3J3G']", timeout=10)
+            price_text = sb.cdp.get_text("div[class='pyzxvq pw3J3G']")
             price = price_text.replace('Rp', '').strip()
             print(f"[INFO] Successfully retrieved price: {price}")
         except Exception as e:

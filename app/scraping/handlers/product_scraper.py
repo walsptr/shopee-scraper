@@ -29,7 +29,7 @@ class ProductScraper:
 
         # Name
         try:
-            xpath = "//span[@class='oh0Xh2']"
+            xpath = "//span[@class='jrzBcd']"
             sb.cdp.wait_for_element_visible(xpath, timeout=20)
             product_name = sb.cdp.get_text(xpath)
         except Exception as e:
@@ -38,7 +38,7 @@ class ProductScraper:
 
         # Description
         try:
-            description_elements = sb.cdp.find_elements("//div[@class='e8lZp3']//p[@class='QN2lPu']", timeout=10)
+            description_elements = sb.cdp.find_elements("//div[@class='UBe8YR']//p[@class='KI8_Hj']", timeout=10)
             product_description = "\n".join([elem.text for elem in description_elements])
         except Exception as e:
             print(f"Error during description: {e}")
@@ -50,9 +50,9 @@ class ProductScraper:
         final_price_min = final_price_max = "0"
         discount_percent = 0
         try:
-            final_price_xpath = "//div[@class='IZPeQz B67UQ0']"
-            original_price_xpath = "//div[@class='ZA5sW5']"
-            discount_percent_xpath = "//div[@class='vms4_3']"
+            final_price_xpath = "//div[@class='pyzxvq pw3J3G']"
+            original_price_xpath = "//div[@class='CcxgW6']"
+            discount_percent_xpath = "//div[@class='JGPGqv']"
 
             sb.cdp.wait_for_element_visible(final_price_xpath, timeout=10)
             final_price_text = sb.cdp.get_text(final_price_xpath)
@@ -79,7 +79,7 @@ class ProductScraper:
         # Stock
         product_quantity = 0
         try:
-            xpath = "//div[contains(@class,'ybxj32')]/div"
+            xpath = "//div[contains(@class,'c0ztn1')]/div"
 
             sb.cdp.wait_for_element_visible(xpath, timeout=10)
             available_quantity = sb.cdp.get_text(xpath)
@@ -90,7 +90,7 @@ class ProductScraper:
         # Category
         category_path = []
         try:
-            cat_elements = sb.cdp.find_elements("//div[contains(@class, 'idLK2l')]//a[@class='EtYbJs R7vGdX']", timeout=10)
+            cat_elements = sb.cdp.find_elements("//div[contains(@class, 'Wo06o3')]//a[@class='Tc_yqt vw94ba']", timeout=10)
             category_path = [el.text for el in cat_elements]
         except Exception as e:
             print(f"Error during category path: {e}")
@@ -118,26 +118,26 @@ class ProductScraper:
         star_counts = {"1": "0", "2": "0", "3": "0", "4": "0", "5": "0"}
 
         try:
-            sb.cdp.wait_for_element_visible("button[class='flex e2p50f'] div[class='F9RHbS dQEiAI jMXp4d']", timeout=3)
-            rating_element_2 = sb.cdp.get_text("button[class='flex e2p50f'] div[class='F9RHbS dQEiAI jMXp4d']")
+            sb.cdp.wait_for_element_visible("button[class='flex k_fvNr'] div[class='FllsTu']", timeout=3)
+            rating_element_2 = sb.cdp.get_text("button[class='flex k_fvNr'] div[class='FllsTu']")
             average = float(rating_element_2)
 
-            sb.cdp.wait_for_element_visible("button[class='flex e2p50f'] div[class='F9RHbS']", timeout=3)
-            rating_element_3 = sb.cdp.get_text("button[class='flex e2p50f'] div[class='F9RHbS']")
+            sb.cdp.wait_for_element_visible("button[class='flex k_fvNr'] div[class='FllsTu']", timeout=3)
+            rating_element_3 = sb.cdp.get_text("button[class='flex k_fvNr'] div[class='FllsTu']")
             review_count = rating_element_3
         except Exception as e:
             print(f"Error fetching rating/review: {e}")
 
         # Sold
         try:
-            sb.cdp.wait_for_element_visible("div[class='flex mnzVGI'] span[class='AcmPRb']", timeout=10)
-            sold_element = sb.cdp.get_text("div[class='flex mnzVGI'] span[class='AcmPRb']")
+            sb.cdp.wait_for_element_visible("div[class='flex zrnbj5'] span[class='PfWbfd']", timeout=10)
+            sold_element = sb.cdp.get_text("div[class='flex zrnbj5'] span[class='PfWbfd']")
         except Exception as e:
             print(f"Error fetching sold element: {e}")
 
         # Star breakdown
         try:
-            rating_button = "button.flex.e2p50f"
+            rating_button = "button.flex.k_fvNr"
 
             sb.cdp.wait_for_element_visible(rating_button, timeout=20)
             sb.cdp.mouse_click(rating_button)
@@ -185,16 +185,16 @@ class ProductScraper:
         seller_follower = "N/A"
 
         try:
-            sb.cdp.wait_for_element_visible("div[class='fV3TIn']", timeout=10)
-            seller_name = sb.cdp.get_text("div[class='fV3TIn']")
+            sb.cdp.wait_for_element_visible("div[class='KBEZs0']", timeout=10)
+            seller_name = sb.cdp.get_text("div[class='KBEZs0']")
 
-            sb.cdp.wait_for_element_visible("a[class='YnZi6x aArpoe']", timeout=10)
-            seller_products = sb.cdp.get_text("a[class='YnZi6x aArpoe'] span")
+            sb.cdp.wait_for_element_visible("a[class='NPgHcB q1NC5o']", timeout=10)
+            seller_products = sb.cdp.get_text("a[class='NPgHcB q1NC5o'] span")
 
-            seller_element = sb.cdp.find_elements("div[class='YnZi6x']", timeout=10)
+            seller_element = sb.cdp.find_elements("div[class='NPgHcB']", timeout=10)
             for sel in seller_element:
-                label = sel.query_selector("label.ffHYws")
-                span = sel.query_selector("span.Cs6w3G")
+                label = sel.query_selector("label.xU1FWR")
+                span = sel.query_selector("span.yA0Fju")
                 if label and span:
                     if label.text == "Ratings":
                         seller_rating = span.text
